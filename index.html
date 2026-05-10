@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Pribadi | Faith Faliatha Oktavio</title>
+    <meta name="description" content="Halaman landing page perkenalan diri - Portofolio Faith Faliatha Oktavio">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           Variabel & Reset
+           ========================================================================== */
+        :root {
+            --bg-color: #0f172a;
+            --bg-card: #1e293b;
+            --primary: #ef4444; /* Merah Telkom */
+            --primary-hover: #dc2626;
+            --secondary: #fca5a5;
+            --text-light: #f8fafc;
+            --text-muted: #cbd5e1;
+            --border-color: #334155;
+            --transition: 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* ==========================================================================
+           Tombol (Buttons)
+           ========================================================================== */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #b91c1c);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.5);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        /* ==========================================================================
+           Navigasi (Navbar) Murni CSS
+           ========================================================================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 0;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Checkbox Hack untuk Menu Mobile */
+        .menu-toggle {
+            display: none;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 5px;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-light);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        /* ==========================================================================
+           Hero Section (Beranda)
+           ========================================================================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+        }
+
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 3rem;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .greeting {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.2rem;
+            display: block;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 2vw, 1.5rem);
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-desc {
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+            font-size: 1.1rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .hero-image-box {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .profile-img {
+            width: 350px;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            border: 4px solid var(--primary);
+            box-shadow: 0 0 30px rgba(239, 68, 68, 0.4);
+            animation: morph 8s ease-in-out infinite;
+        }
+
+        @keyframes morph {
+            0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            50% { border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%; }
+            100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+        }
+
+        /* ==========================================================================
+           About Section (Tentang Saya)
+           ========================================================================== */
+        .section-padding {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title span {
+            color: var(--primary);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            background: var(--bg-card);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .about-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-info p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .info-title {
+            font-weight: 600;
+            color: var(--primary);
+            min-width: 100px;
+        }
+
+        .info-value {
+            color: var(--text-muted);
+        }
+
+        /* ==========================================================================
+           Skills Section (Kemampuan)
+           ========================================================================== */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-box {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .skill-box:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .skill-bar {
+            width: 100%;
+            height: 10px;
+            background: var(--border-color);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), #b91c1c);
+            border-radius: 5px;
+        }
+
+        /* ==========================================================================
+           Footer / Kontak
+           ========================================================================== */
+        .footer {
+            background: var(--bg-card);
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer h2 {
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+
+        .footer p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--primary);
+            border-radius: 50%;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: var(--transition);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            color: #fff;
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        /* ==========================================================================
+           Responsif (Mobile View)
+           ========================================================================== */
+        @media (max-width: 991px) {
+            .hero-container {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 2rem;
+            }
+
+            .hero-desc {
+                margin: 0 auto 2rem auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .profile-img {
+                width: 280px;
+                height: 280px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--bg-card);
+                flex-direction: column;
+                align-items: center;
+                padding: 2rem 0;
+                gap: 1.5rem;
+                border-bottom: 1px solid var(--border-color);
+                box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+                
+                /* Hide by default for pure CSS trick */
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-20px);
+                transition: all 0.3s ease;
+            }
+
+            /* Logika Checkbox Hack untuk Menu */
+            .menu-toggle:checked ~ .nav-links {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+
+            /* Animasi Hamburger saat diklik */
+            .menu-toggle:checked ~ .hamburger span:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+            .menu-toggle:checked ~ .hamburger span:nth-child(2) {
+                opacity: 0;
+            }
+            .menu-toggle:checked ~ .hamburger span:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+
+            .hero-title {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigasi -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">Faith<span>.</span></a>
+            
+            <!-- Checkbox murni CSS untuk menu mobile -->
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            
+            <ul class="nav-links">
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#tentang">Tentang Saya</a></li>
+                <li><a href="#kemampuan">Kemampuan</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+
+            <label for="menu-toggle" class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+        </div>
+    </nav>
+
+    <!-- Beranda (Hero Section) -->
+    <section id="beranda" class="hero">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <span class="greeting">Halo, Selamat Datang!</span>
+                <h1 class="hero-title">Saya <span style="color: var(--primary);">Faith Faliatha Oktavio</span></h1>
+                <h2 class="hero-subtitle">Siswa RPL SMK Telkom Malang</h2>
+                <p class="hero-desc">
+                    Saya adalah siswa jurusan Rekayasa Perangkat Lunak. Selain tertarik dengan dunia pemrograman dan pengembangan software, saya juga sangat hobi melakukan modifikasi motor.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#kontak" class="btn btn-primary">Hubungi Saya</a>
+                    <a href="#tentang" class="btn btn-outline">Lebih Lanjut</a>
+                </div>
+            </div>
+            <div class="hero-image-box">
+                <!-- Ganti link gambar di bawah dengan foto asli Anda atau motor Anda -->
+                <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Foto Profil" class="profile-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Saya -->
+    <section id="tentang" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Tentang <span>Saya</span></h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <h3>Kenali Saya Lebih Dekat</h3>
+                    <p>Saya seorang pelajar Rekayasa Perangkat Lunak (RPL) di SMK Telkom Malang. Di sekolah, saya belajar banyak tentang logika pemrograman, pembuatan website, dan pengembangan perangkat lunak secara keseluruhan.</p>
+                    <p>Di waktu luang, hobi utama saya adalah melakukan modifikasi motor. Menurut saya, ngoding dan modif motor memiliki kesamaan: keduanya membutuhkan ketelitian, kreativitas, dan kemampuan problem solving untuk mencapai hasil yang maksimal.</p>
+                </div>
+                <div class="about-info">
+                    <ul class="info-list">
+                        <li class="info-item">
+                            <span class="info-title">Nama:</span>
+                            <span class="info-value">Faith Faliatha Oktavio</span>
+                        </li>
+                        <li class="info-item">
+                            <span class="info-title">Jurusan:</span>
+                            <span class="info-value">Rekayasa Perangkat Lunak (RPL)</span>
+                        </li>
+                        <li class="info-item">
+                            <span class="info-title">Sekolah:</span>
+                            <span class="info-value">SMK Telkom Malang</span>
+                        </li>
+                        <li class="info-item">
+                            <span class="info-title">Hobi:</span>
+                            <span class="info-value">Modifikasi Motor, Ngoding, Main Game</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kemampuan (Skills) -->
+    <section id="kemampuan" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Kemampuan & <span>Minat</span></h2>
+            <div class="skills-container">
+                <!-- Skill 1 -->
+                <div class="skill-box">
+                    <div class="skill-header">
+                        <span>Pemrograman Web (HTML/CSS/JS)</span>
+                        <span>80%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 80%;"></div>
+                    </div>
+                </div>
+                <!-- Skill 2 -->
+                <div class="skill-box">
+                    <div class="skill-header">
+                        <span>Pemahaman Logika Koding</span>
+                        <span>75%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 75%;"></div>
+                    </div>
+                </div>
+                <!-- Skill 3 -->
+                <div class="skill-box">
+                    <div class="skill-header">
+                        <span>Otomotif & Modifikasi Motor</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 90%;"></div>
+                    </div>
+                </div>
+                <!-- Skill 4 -->
+                <div class="skill-box">
+                    <div class="skill-header">
+                        <span>Problem Solving</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 85%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Kontak -->
+    <footer id="kontak" class="footer">
+        <div class="container">
+            <h2>Mari Berteman!</h2>
+            <p>Jangan ragu untuk menyapa, mendiskusikan tugas koding, atau sharing tentang modifikasi motor.</p>
+            
+            <div class="social-links">
+                <!-- Gunakan huruf / teks pendek untuk ikon murni tanpa eksternal library JS -->
+                <a href="#" title="Instagram">IG</a>
+                <a href="#" title="GitHub">GH</a>
+                <a href="#" title="Email">✉</a>
+                <a href="#" title="WhatsApp">WA</a>
+            </div>
+
+            <a href="mailto:emailanda@gmail.com" class="btn btn-primary">Kirim Pesan Email</a>
+
+            <div class="copyright">
+                &copy; 2026 Faith Faliatha Oktavio | SMK Telkom Malang.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
